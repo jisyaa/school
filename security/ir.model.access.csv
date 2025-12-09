@@ -1,0 +1,6 @@
+"id","name","model_id:id","group_id:id","perm_read","perm_write","perm_create","perm_unlink"
+"access_school_student","school.student access","model_school_student","","1","1","1","1"
+"access_school_classroom","school.classroom access","model_school_classroom","","1","1","1","1"
+"access_school_subject","school.subject access","model_school_subject","","1","1","1","1"
+"access_school_report_card","school.report.card access","model_school_report_card","","1","1","1","1"
+"access_school_report_card_line","school.report.card.line access","model_school_report_card_line","","1",1,1,1

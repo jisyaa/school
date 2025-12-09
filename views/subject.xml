@@ -1,0 +1,42 @@
+<odoo>
+    <record id="view_school_subject_list" model="ir.ui.view">
+        <field name="name">school.subject.list</field>
+        <field name="model">school.subject</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="subject_id"/>
+                <field name="name"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_school_subject_form" model="ir.ui.view">
+        <field name="name">school.subject.form</field>
+        <field name="model">school.subject</field>
+        <field name="arch" type="xml">
+            <form string="Mata Pelajaran">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="subject_id" string="Subject"/>
+                        <h1>
+                            <div class="d-flex">
+                                <field class="text-break" name="subject_id" readonly="True"/>
+                            </div>
+                        </h1>
+                    </div>
+                    <group>
+                        <field name="name"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_school_subject" model="ir.actions.act_window">
+        <field name="name">Mata Pelajaran</field>
+        <field name="res_model">school.subject</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_school_subject" name="Mata Pelajaran" parent="menu_school_masters" action="action_school_subject"/>
+</odoo>

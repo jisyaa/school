@@ -1,0 +1,17 @@
+<odoo>
+<!--    <report id="action_print_report_card"-->
+<!--    string="Rapor"-->
+<!--    model="school.report.card"-->
+<!--    report_type="qweb-pdf"-->
+<!--    name="school.report_card_templates"-->
+<!--    file="school.report_card_templates"-->
+<!--    print_report_name="(object.name or 'Rapor')"/>-->
+    <record id="action_print_report_card" model="ir.actions.report">
+        <field name="name">Rapor</field>
+        <field name="model">school.report.card</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">school.report_card_pdf</field>
+        <field name="report_file">school.report_card_pdf</field>
+        <field name="print_report_name">'Report_' + object.student_id.name</field>
+    </record>
+</odoo>

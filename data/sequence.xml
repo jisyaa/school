@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="classroom" model="ir.sequence">
+        <field name="name">Classroom</field>
+        <field name="code">school.classroom</field>
+        <field name="prefix">CS</field>
+        <field name="padding">2</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <record id="student" model="ir.sequence">
+        <field name="name">Student</field>
+        <field name="code">school.student</field>
+        <field name="prefix">ST</field>
+        <field name="padding">2</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <record id="subject" model="ir.sequence">
+        <field name="name">Subject</field>
+        <field name="code">school.subject</field>
+        <field name="prefix">SB</field>
+        <field name="padding">2</field>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>

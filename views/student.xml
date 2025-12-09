@@ -1,0 +1,68 @@
+<odoo>
+    <record id="view_school_student_list" model="ir.ui.view">
+        <field name="name">school.student.list</field>
+        <field name="model">school.student</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="student_id"/>
+                <field name="name"/>
+                <field name="gender"/>
+                <field name="birth_date"/>
+                <field name="guardian_name"/>
+                <field name="guardian_phone"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_school_student_form" model="ir.ui.view">
+        <field name="name">school.student.form</field>
+        <field name="model">school.student</field>
+        <field name="arch" type="xml">
+            <form string="Siswa">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="student_id" string="Student"/>
+                        <h1>
+                            <div class="d-flex">
+                                <field class="text-break" name="student_id" readonly="True"/>
+                            </div>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="student_code"/>
+                            <field name="name"/>
+                            <field name="gender"/>
+                            <field name="birth_date"/>
+                        </group>
+                        <group string="Wali">
+                            <field name="guardian_name"/>
+                            <field name="guardian_phone"/>
+                            <field name="address"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Kelas">
+                            <list editable="bottom">
+                                <field name="classroom_ids"/>
+                            </list>
+                        </page>
+                        <page string="Rapor">
+                            <list editable="bottom">
+                                <field name="report_ids"/>
+                            </list>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_school_student" model="ir.actions.act_window">
+        <field name="name">Siswa</field>
+        <field name="res_model">school.student</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_school_student" name="Siswa" parent="menu_school_masters" action="action_school_student"/>
+</odoo>

@@ -1,0 +1,31 @@
+<odoo>
+    <template id="report_card_pdf">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <div class="page">
+                    <h2 style="text-align:center;">RAPOR SISWA</h2>
+                    <p><b>Kelas/Semester:</b> <t t-esc="doc.classroom_id.display_name"/></p>
+                    <p><b>Nama Murid:</b> <t t-esc="doc.student_id.name"/></p>
+                    <table class="table table-sm o_main_table" style="width:100%; border-collapse: collapse;" border="1">
+                        <thead>
+                            <tr>
+                                <th style="padding:4px;">Mapel</th>
+                                <th style="padding:4px;">Nilai Akhir</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="doc.line_ids" t-as="line">
+                                <tr>
+                                    <td style="padding:4px;" t-esc="line.subject_id.name"/>
+                                    <td style="padding:4px; text-align:right;" t-esc="'%.2f' % line.final_score"/>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+                    <p style="margin-top:12px;"><b>Rata-rata:</b> <t t-esc="'%.2f' % (doc.overall_average or 0.0)"/></p>
+                    <p><b>Wali Kelas:</b> <t t-esc="doc.classroom_id.homeroom_teacher"/></p>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>
